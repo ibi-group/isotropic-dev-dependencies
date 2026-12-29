@@ -1,7 +1,7 @@
 # isotropic-dev-dependencies
 
 [![npm version](https://img.shields.io/npm/v/isotropic-dev-dependencies.svg)](https://www.npmjs.com/package/isotropic-dev-dependencies)
-[![License](https://img.shields.io/npm/l/isotropic-dev-dependencies.svg)](https://github.com/ibi-group/isotropic-dev-dependencies/blob/main/LICENSE)
+[![License](https://img.shields.io/npm/l/isotropic-dev-dependencies.svg)](https://github.com/ibi-group/isotropic-dev-dependencies/blob/main/LICENSE.md)
 
 A shared package of common development dependencies and configurations used across Isotropic modules.
 
@@ -44,13 +44,13 @@ This package bundles common development dependencies to ensure consistency acros
 
 After installing the package, reference its configurations in your project.
 
-Because Isotropic publishes its ES module source directly, source now lives in (and is published from) the `lib` directory and there is no separate build output. Lint and test point at `lib` and `test`:
+Because Isotropic publishes its ES module source directly, source now lives in (and is published from) the `lib` directory and there is no separate build output. Lint points at `lib`, `package.json`, and `test`:
 
 ```json
 // package.json
 {
     "scripts": {
-        "lint": "eslint lib test",
+        "lint": "eslint lib package.json test",
         "test": "c8 -c ./node_modules/isotropic-dev-dependencies/config/c8.json node --test"
     }
 }
@@ -58,7 +58,7 @@ Because Isotropic publishes its ES module source directly, source now lives in (
 
 ### ESLint Integration
 
-Set up ESLint with the shared configuration.
+Set up ESLint with the shared configuration. It includes rules for `package.json`, but ESLint only looks at that file when it's in one of the paths in your lint script. A `package.json` in a `test` directory is never checked.
 
 - `eslint-module.js`: Configuration for ES modules
 - `eslint-commonjs.js`: Configuration for CommonJS modules
@@ -111,13 +111,19 @@ Git hooks are automatically installed during the `prepare` script. They validate
 
 ```json
 {
-    "name": "my-package",
+    "description": "What my package does",
     "devDependencies": {
-        "eslint": "~10.5.0",
-        "isotropic-dev-dependencies": "~0.3.0"
+        "eslint": "~10.17.0",
+        "isotropic-dev-dependencies": "~0.6.0"
     },
+    "engines": {
+        "node": "^26.15.1",
+        "npm": "^11.21.3"
+    },
+    "license": "BSD-3-Clause",
+    "name": "my-package",
     "scripts": {
-        "lint": "eslint lib test",
+        "lint": "eslint lib package.json test",
         "posttest": "c8 -c ./node_modules/isotropic-dev-dependencies/config/c8.json check-coverage",
         "prepare": "node ./node_modules/isotropic-dev-dependencies/lib/install-git-hooks.js",
         "prepublishOnly": "npm test",
