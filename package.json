@@ -20,6 +20,7 @@
     ],
     "homepage": "https://github.com/ibi-group/isotropic-dev-dependencies",
     "keywords": [
+        "browser",
         "c8",
         "devDependencies",
         "eslint",
