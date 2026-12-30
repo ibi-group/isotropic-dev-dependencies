@@ -1,5 +1,38 @@
 # isotropic-dev-dependencies Changelog
 
+## 0.6.0 - 2026-12-29
+
+### Breaking changes
+
+**Expect new lint errors.** `eslint-plugin-isotropic` bumped to `~0.11.0`, which has several new rules. Most of them can be fixed with `eslint --fix`. See its changelog.
+
+### Added
+
+**`package.json` can be linted.** `lib/eslint-module.js` and `lib/eslint-commonjs.js` include the new `packageJson` configuration of `eslint-plugin-isotropic`. ESLint only looks at the file if it's in one of the paths of your `lint` script:
+
+```jsonc
+// Before
+"lint": "eslint lib test",
+
+// After
+"lint": "eslint lib package.json test",
+```
+
+**`lib/eslint-browser.js`** is the configuration for code that runs in a browser. It knows the globals of browsers instead of the globals of Node.js. Importing a Node.js module such as `node:fs` is an error, except in the `test` directory.
+
+**`lib/eslint-define-config.js`** is the `defineConfig` function of ESLint. Use it to combine configurations, for example for an application with server code and client code. A package that imports it from `eslint/config` would need its own dependency on `eslint`.
+
+### Changed
+
+- The README explains how to test browser code with `happy-dom`. It isn't a dependency of this package.
+- `chai` bumped to `~6.3.0`, `eslint` to `~10.17.0`, `fs-extra` to `~11.4.1`, and `globals` to `~17.15.1`.
+- Fixed the license link in the README. It pointed to a file that doesn't exist.
+- Recommends `node ^26.15.1` / `npm ^11.21.3`.
+
+### Internal
+
+- The `lint` script includes `package.json`.
+
 ## 0.5.0 - 2026-08-23
 
 ### Changed
